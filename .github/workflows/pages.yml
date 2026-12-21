@@ -1,7 +1,5 @@
 name: Publish academic homepage
 on:
-  push:
-    branches: [main, master]
   workflow_dispatch:
 
 permissions:

@@ -15,11 +15,24 @@
 - src/components/Contact.jsx 统一管理首屏和页脚的学校邮箱及 GitHub。
 - src/assets/css/global.css 中的变量控制明暗主题。浏览器本地保存语言和配色偏好。
 
-## GitHub Pages 部署
+## GitHub Pages 发布
 
-目标地址为 https://heyjwang.github.io/。先确认账号或组织拥有 heyjwang 名称。在其名下使用 heyjwang.github.io 仓库，并将 Settings → Pages → Source 设为 GitHub Actions。
+正式网址为 https://heyjwang.github.io/ 。公开仓库 heyjwang/heyjwang.github.io 的 main 保存源码，Pages 从 gh-pages 根目录发布。仅更新 main 不会更改线上内容。
 
-默认分支为 main 或 master 时，推送会触发 .github/workflows/pages.yml。也可以在 Actions 中手动运行。工作流只上传 dist，使用 VITE_GITHUB_USER 设置主页中的 GitHub 个人链接。若使用组织发布，请保留个人账号作为链接目标。发布后检查首页、/#research 和 /#contact。
+在公开仓库的 main 工作区运行 npm ci 后，可以用以下命令在独立目录构建和发布。请选用尚不存在的临时目录，避免带入旧文件。
+
+```sh
+npm run build -- --outDir ../heyjwang-site-build
+git clone --single-branch --branch gh-pages --no-checkout https://github.com/heyjwang/heyjwang.github.io.git ../heyjwang-site-publish
+git -C ../heyjwang-site-publish restore --source=HEAD --worktree .nojekyll
+git -C ../heyjwang-site-publish --work-tree=../heyjwang-site-build add -f -A
+git -C ../heyjwang-site-publish add -f .nojekyll
+git -C ../heyjwang-site-publish diff --cached --stat
+git -C ../heyjwang-site-publish commit -m "Update homepage"
+git -C ../heyjwang-site-publish push origin gh-pages
+```
+
+在 Actions 中查看 pages build and deployment 结果，随后检查首页、/#research 和 /#contact。预留的自定义工作流仅在 Pages 来源切换到 GitHub Actions 后手动运行。
 
 ## 部署至 Vercel
 
