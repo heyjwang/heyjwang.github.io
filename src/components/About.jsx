@@ -1,3 +1,4 @@
+import News from './News'
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 
@@ -57,6 +58,7 @@ export default function About({ en, heading }) {
           <svg
             viewBox="0 0 400 480"
             className="orbit"
+            preserveAspectRatio="none"
             aria-hidden="true"
             fill="none"
             stroke="currentColor"
@@ -80,6 +82,10 @@ export default function About({ en, heading }) {
             <ArrowRight size={16} />
           </button>
         </figcaption>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-4 text-sm">
+          <span>{en ? 'UESTC · Undergraduate' : '电子科技大学 · 本科'}</span>
+          <span className="micro">2024 — {en ? 'Present' : '至今'}</span>
+        </div>
       </figure>
       <div className="bio">
         {heading}
@@ -94,11 +100,8 @@ export default function About({ en, heading }) {
             ? 'I’m interested in AI applications and software development. I’d love to meet people who enjoy reading papers and testing ideas in code.'
             : '我对人工智能应用和软件开发感兴趣，想认识喜欢一起读论文、用代码验证想法的朋友。'}
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t pt-6">
-          <span>{en ? 'UESTC · Undergraduate' : '电子科技大学 · 本科'}</span>
-          <span className="micro">2024 — {en ? 'Present' : '至今'}</span>
-        </div>
       </div>
+      <News en={en} />
     </>
   )
 }

@@ -925,3 +925,100 @@ h2 i {
     transition: none;
   }
 }
+
+/* 简介内的短讯栏，标题与头像旁的星芒共用暖金色。 */
+#news {
+  margin-top: 0;
+  padding: 14px 20px 16px;
+  color: #efd4a8;
+  border: 1px solid #c6dceb30;
+  border-radius: 10px;
+  background: linear-gradient(115deg, #b9d8eb13, #98b6cc08);
+  scroll-margin-top: 16px;
+}
+#news h3 {
+  margin: 0;
+  font: italic 29px/1.15 var(--serif);
+  letter-spacing: -0.035em;
+}
+#news-list li {
+  display: grid;
+  grid-template-columns: 60px 16px 1fr;
+  gap: 12px;
+  margin-top: 12px;
+  color: #e1ebf3;
+  font-size: 14px;
+  line-height: 1.65;
+}
+#news-list svg {
+  margin-top: 3px;
+  color: #efd4a8;
+}
+#news-list time {
+  color: #b3cadb;
+  font:
+    13px/23px Consolas,
+    monospace;
+}
+@media (max-width: 950px) {
+  #news {
+    padding-inline: 13px;
+  }
+  #news-list li {
+    gap: 8px;
+  }
+}
+
+/* 桌面左栏跨简介和动态两行，照片底部信息与公告栏底边对齐。 */
+@media (min-width: 1024px) {
+  #about .shell {
+    grid-template-columns: 41% minmax(0, 1fr);
+    gap: 26px 8%;
+    align-items: stretch;
+  }
+  .portrait {
+    grid-row: 1 / 3;
+    width: 88%;
+    max-width: 398px;
+    margin: 0 auto;
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+  }
+  .portrait > .relative {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: 9 / 10;
+    width: 100%;
+  }
+  .frame {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+  .orbit {
+    height: 105%;
+  }
+  .bio {
+    max-width: none;
+  }
+  .bio h3 {
+    margin: 24px 0 12px;
+  }
+  #news {
+    align-self: end;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  #about .shell {
+    gap: 34px 6%;
+  }
+  #news {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767px) {
+  #about .shell {
+    row-gap: 28px;
+  }
+}

@@ -10,6 +10,7 @@
 
 - src/pages/Home.jsx 中的 sections 控制区块顺序、导航和中英文标题。
 - src/components/Hero.jsx 管理山景、姓名和简介，About.jsx 管理教育背景和照片。图片放在 public/images。
+- src/components/News.jsx 中的 updates 按年月倒序维护动态，默认展示前三条，可展开全部。
 - src/components/Research.jsx 的 archive 按课题、论文和阅读笔记分组。向对应 items 数组添加 `{ title: ['中文标题', 'English title'], url: 'https://...' }`。url 可省略，没有条目时展示英文寄语，有内容后自动切换为研究目录。论文预留框与页脚共用 public/images/ridges.webp。
 - Projects.jsx 中用 img 和 before 分别指定新版和旧版截图，省略 before 即显示单张图片。关于我到研究区的过渡图为 public/images/mist.webp。
 - src/components/Contact.jsx 统一管理首屏和页脚的学校邮箱及 GitHub。
